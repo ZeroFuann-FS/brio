@@ -164,6 +164,10 @@ for (const [i, p] of g.pasos.entries()) {
       if (p.antes) for (const q of p.antes) await correr(q);   // cambiar de pantalla mientras está la cortina
       await dormir(p.dur ?? 1800);
       await cortina(null); await dormir(600);
+    } else if (p.inicio) {
+      // Clip limpio (sin portada): el video arranca aquí, después de preparar la pantalla
+      for (const q of p.antes ?? []) await correr(q);
+      tInicio ??= (Date.now() - t0) / 1000;
     } else if (p.final) {
       await sub(null);
       await cortina(`<div class="logo">br<i>í</i>o</div><p style="margin-top:10px">Gratis, sin anuncios.<br><b style="color:#c8f135">mi-brio.vercel.app</b></p>`);

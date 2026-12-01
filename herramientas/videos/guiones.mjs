@@ -75,7 +75,53 @@ const dia = [
   { cerrar: true, esperar: 500 },
 ];
 
+// Clips limpios para reels (1080×1920, sin subtítulos ni música: el texto y la voz se ponen en Kdenlive)
+const CLIP = { viewport: { width: 360, height: 640 }, escala: 3, video: { width: 1080, height: 1920 }, tactil: true, musica: false, crf: 18, portadaEn: 0.5 };
+const clips = {
+  "reel-menu": [
+    { inicio: true, antes: [{ tab: "Comida", esperar: 300 }, { tocar: "Menú", esperar: 900 }] },
+    { esperar: 1500 },
+    { tocar: "Mar", esperar: 1200 },
+    { tocarSel: "[data-tour=menu] li button", n: 0, esperar: 2200 },
+    { bajar: 380, esperar: 1500 },
+    { cerrar: true, esperar: 700 },
+    { tocar: "Despensa", esperar: 1800 },
+    { bajar: 400, esperar: 1600 },
+  ],
+  "reel-receta": [
+    { inicio: true, antes: [{ tab: "Comida", esperar: 300 }, { tocar: "Recetas", esperar: 900 }] },
+    { esperar: 1000 },
+    { bajar: 420, esperar: 1200 },
+    { tocarSel: "button.group", n: 2, esperar: 1800 },
+    { bajar: 650, esperar: 1600 },
+    { bajar: 650, esperar: 1600 },
+  ],
+  "reel-racha": [
+    { inicio: true, antes: [{ tab: "Hoy", esperar: 300 }] },
+    { esperar: 1500 },
+    { tocar: "+250 ml", esperar: 900 },
+    { irA: "Hábitos", esperar: 1300 },
+    { tocar: "Caminar 10,000 pasos", esperar: 900 },
+    { tocar: "Leer 15 minutos", esperar: 4200 },
+  ],
+  "reel-peso": [
+    { inicio: true, antes: [{ tab: "Progreso", esperar: 300 }, { tocar: "Cuerpo", esperar: 900 }] },
+    { esperar: 1800 },
+    { bajar: 450, esperar: 2200 },
+  ],
+  // Respaldo por si no sale la grabación del iPhone en el gym
+  "reel-entreno": [
+    { inicio: true, antes: [{ tab: "Entreno", esperar: 300 }] },
+    { esperar: 1500 },
+    { tocar: ["Empezar entreno", "Entrenar de todos modos"], esperar: 1500 },
+    { tocarSel: "button[aria-label='Serie 1 hecha']", esperar: 4000 },
+    { tocar: "Saltar", esperar: 500 },
+    { tocarSel: "button[aria-label='Serie 2 hecha']", esperar: 1400 },
+  ],
+};
+
 export const GUIONES = {
+  ...Object.fromEntries(Object.entries(clips).map(([k, pasos]) => [k, { ...CLIP, pasos }])),
   celular: {
     viewport: { width: 360, height: 640 }, escala: 2, video: { width: 720, height: 1280 }, tactil: true, portadaEn: 11.5,
     pasos: [
