@@ -68,6 +68,7 @@ export const ALIMENTOS: Alimento[] = [
   A("jamon-cerdo", "Jamón de cerdo", "Carnes y pescado", 145, 18, 2, 7, [{ t: "rebanada", g: 20 }], "jamon virginia"),
   A("salchicha-pavo", "Salchicha de pavo", "Carnes y pescado", 220, 12, 4, 17, [{ t: "pieza", g: 45 }]),
   A("chorizo", "Chorizo", "Carnes y pescado", 455, 24, 2, 38, [{ t: "porción", g: 40 }]),
+  A("longaniza", "Longaniza", "Carnes y pescado", 400, 18, 2, 35, [{ t: "porción", g: 40 }, { t: "tramo", g: 80 }], "longanisa embutido cerdo"),
   A("tocino", "Tocino frito", "Carnes y pescado", 541, 37, 1.4, 42, [{ t: "rebanada", g: 8 }], "bacon tocineta"),
   A("atun-agua", "Atún en lata (en agua)", "Carnes y pescado", 116, 25.5, 0, 0.8, [{ t: "lata", g: 100 }], "lata mar alta dolores"),
   A("atun-aceite", "Atún en lata (en aceite)", "Carnes y pescado", 198, 29, 0, 8.2, [{ t: "lata", g: 100 }]),
@@ -129,6 +130,8 @@ export const ALIMENTOS: Alimento[] = [
   A("tuna", "Tuna", "Frutas", 41, 0.7, 9.6, 0.5, [{ t: "pieza", g: 100 }], "nopal fruta"),
   A("ciruela", "Ciruela", "Frutas", 46, 0.7, 11.4, 0.3, [{ t: "pieza", g: 66 }]),
   A("zarzamora", "Zarzamora", "Frutas", 43, 1.4, 9.6, 0.5, [{ t: "taza", g: 144 }], "moras"),
+  A("arandanos", "Arándanos", "Frutas", 57, 0.7, 14.5, 0.3, [{ t: "taza", g: 148 }, { t: "puño", g: 40 }], "arandano blueberries blueberry mora azul moras"),
+  A("arandanos-secos", "Arándanos deshidratados", "Frutas", 308, 0.2, 82.4, 1.4, [{ t: "cucharada", g: 10 }, { t: "¼ de taza", g: 40 }], "arandano rojo cranberries seco pasas"),
   A("mamey", "Mamey", "Frutas", 124, 1.5, 32, 0.5, [{ t: "½ pieza", g: 170 }]),
   A("aguacate", "Aguacate", "Frutas", 160, 2, 8.5, 14.7, [{ t: "¼ pieza", g: 50 }, { t: "pieza", g: 200 }]),
   A("limon", "Limón", "Frutas", 29, 1.1, 9.3, 0.3, [{ t: "pieza", g: 60 }]),
@@ -206,6 +209,7 @@ export const ALIMENTOS: Alimento[] = [
   C("huevos-jamon", "Huevos con jamón", "Platillos", "porción (2 huevos)", [["huevo", 100], ["jamon-pavo", 40], ["aceite", 5]], "huevo revuelto jamon"),
   C("huevos-salchicha", "Huevos con salchicha", "Platillos", "porción (2 huevos)", [["huevo", 100], ["salchicha-pavo", 45], ["aceite", 5]], "huevo revuelto salchicha"),
   C("huevos-chorizo", "Huevos con chorizo", "Platillos", "porción (2 huevos)", [["huevo", 100], ["chorizo", 30]], "huevo revuelto chorizo"),
+  C("huevos-longaniza", "Huevos con longaniza", "Platillos", "porción (2 huevos)", [["huevo", 100], ["longaniza", 40]], "huevo revuelto longaniza longanisa"),
   C("huevos-tocino", "Huevos con tocino", "Platillos", "porción (2 huevos)", [["huevo", 100], ["tocino", 16]], "huevo revuelto tocino bacon"),
   C("huevos-revueltos", "Huevos revueltos", "Platillos", "porción (2 huevos)", [["huevo", 100], ["aceite", 5]], "huevo revuelto"),
   C("huevos-estrellados", "Huevos estrellados", "Platillos", "porción (2 huevos)", [["huevo", 100], ["aceite", 7]], "huevo estrellado frito fritos"),
@@ -338,6 +342,8 @@ export const ALIMENTOS: Alimento[] = [
   A("churros", "Churros", "Grasas y otros", 400, 5, 45, 22, [{ t: "pieza", g: 40 }], "churro"),
   A("helado", "Helado o nieve de crema", "Grasas y otros", 200, 3.5, 24, 10, [{ t: "bola", g: 70 }], "nieve paleta"),
   A("paleta-agua", "Paleta de hielo de agua", "Grasas y otros", 70, 0, 18, 0, [{ t: "pieza", g: 80 }], "paletas"),
+  A("picafresas", "Picafresas (gomitas enchiladas)", "Grasas y otros", 340, 4, 80, 0.5, [{ t: "pieza", g: 6 }, { t: "bolsita", g: 30 }], "pica fresa picafresa ricolino gomita gomitas dulce enchilado"),
+  A("gomitas", "Gomitas", "Grasas y otros", 340, 6, 78, 0.2, [{ t: "puño", g: 30 }, { t: "bolsita", g: 50 }], "gomita dulces panditas ositos"),
   A("hamburguesa", "Hamburguesa sencilla", "Platillos", 260, 13, 25, 12, [{ t: "pieza", g: 200 }]),
 ];
 
