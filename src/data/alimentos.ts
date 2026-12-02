@@ -180,6 +180,8 @@ export const ALIMENTOS: Alimento[] = [
   A("cafe", "Café negro", "Bebidas", 1, 0.1, 0, 0, [{ t: "taza", g: 240 }]),
   A("refresco", "Refresco de cola", "Bebidas", 42, 0, 10.6, 0, [{ t: "lata", g: 355 }, { t: "botella 600 ml", g: 600 }], "coca"),
   A("jugo-naranja", "Jugo de naranja", "Bebidas", 45, 0.7, 10.4, 0.2, [{ t: "vaso", g: 250 }]),
+  A("jugo-mandarina", "Jugo de mandarina (natural)", "Bebidas", 53, 0.5, 12.7, 0.2, [{ t: "vaso", g: 250 }, { t: "100 ml", g: 100 }, { t: "jugo de 1 mandarina", g: 45 }], "jugo natural mandarina exprimido"),
+  A("jugo-limon", "Jugo de limón (natural)", "Bebidas", 25, 0.4, 8.4, 0.1, [{ t: "jugo de 1 limón", g: 40 }, { t: "100 ml", g: 100 }, { t: "cucharada", g: 15 }], "jugo natural limon exprimido limonada sin azucar"),
   A("cerveza", "Cerveza", "Bebidas", 43, 0.5, 3.6, 0, [{ t: "lata o botella", g: 355 }, { t: "media (vidrio)", g: 325 }, { t: "caguama", g: 940 }], "corona modelo victoria tecate indio alcohol chela"),
   A("cerveza-light", "Cerveza light", "Bebidas", 29, 0.2, 1.6, 0, [{ t: "lata o botella", g: 355 }], "ultra light alcohol chela"),
   A("michelada", "Michelada (cerveza con clamato)", "Bebidas", 45, 0.6, 5, 0.1, [{ t: "vaso", g: 500 }, { t: "litro", g: 1000 }], "chelada alcohol"),
