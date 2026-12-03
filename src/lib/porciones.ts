@@ -60,6 +60,9 @@ function leerCuenta(t: string) {
   return { v, pre: m[1], resto, pieza: PIEZA.test(resto.match(/^\s+(\p{L}+)/u)?.[1] ?? "") };
 }
 
+/** ¿La cantidad del texto son piezas enteras ("5 tortillas")? Esas no se parten en gramos. */
+export const vaEnPiezas = (t: string) => !!leerCuenta(t)?.pieza;
+
 /**
  * Aplica un ajuste (×m) a la receta base SIN redondear: la cantidad queda decimal ("3.333 tortillas")
  * y se redondea una sola vez al escalar por la porción, para que lo que ves sea exacto.

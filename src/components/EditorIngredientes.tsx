@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { alimentoPorId, buscarLocal, type Alimento, type Porcion } from "../data/alimentos";
+import { CampoGramos } from "./CampoNumero";
 import { inputCls } from "./ui";
 
 /** Un ingrediente de un platillo casero: gramos en UNA porción del platillo. */
@@ -54,9 +55,10 @@ export default function EditorIngredientes({ ings, original, onChange }: { ings:
     const u = enUnidades(a, g);
     if (u.p) {
       const paso = contable(u.p.t) ? 1 : 0.5;
-      const n = Math.max(paso, u.n + dir * paso);
+      // Por debajo de una pieza se puede usar media; menos que eso se escribe en gramos
+      const n = Math.max(0.5, dir === 1 ? (u.n < 1 ? Math.min(1, u.n + paso) : u.n + paso) : u.n <= 1 ? 0.5 : u.n - paso);
       poner(i, { a, g: Math.round(n * u.p.g * 10) / 10 });
-    } else poner(i, { a, g: Math.max(5, Math.round(g / 5) * 5 + dir * 10) });
+    } else poner(i, { a, g: dir === 1 ? Math.floor(g / 10) * 10 + 10 : Math.max(Math.min(g, 5), Math.ceil(g / 10) * 10 - 10) });
   };
   const cambiar = (i: number, id: string) => {
     const nuevo = alimentoPorId(id);
@@ -88,9 +90,10 @@ export default function EditorIngredientes({ ings, original, onChange }: { ings:
                     {grupo.map((id) => { const a = alimentoPorId(id); return a ? <option key={id} value={id}>{a.n}</option> : null; })}
                   </select>
                 ) : <p className="truncate text-sm">{x.a.n}</p>}
-                <p className="lab !tracking-[0.06em]">{u.p ? `${u.n} ${plural(u.n, u.p.t)} · ` : ""}{Math.round(x.g)} g · {Math.round((x.a.kcal * x.g) / 100)} kcal</p>
+                <p className="lab !tracking-[0.06em]">{u.p ? `${u.n} ${plural(u.n, u.p.t)} · ` : ""}{Math.round((x.a.kcal * x.g) / 100)} kcal</p>
               </div>
               <div className="flex items-center gap-1">
+                <CampoGramos g={x.g} nombre={x.a.n} onCambio={(g) => poner(i, { a: x.a, g })} />
                 <button onClick={() => mover(i, -1)} className="grid h-8 w-8 place-items-center rounded-[10px] border border-line" aria-label={`Menos ${x.a.n}`}>−</button>
                 <button onClick={() => mover(i, 1)} className="grid h-8 w-8 place-items-center rounded-[10px] border border-line" aria-label={`Más ${x.a.n}`}>+</button>
               </div>

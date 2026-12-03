@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { escalarIngrediente, pasoAjuste } from "../lib/porciones";
+import { escalarIngrediente, pasoAjuste, vaEnPiezas } from "../lib/porciones";
 import { ALIMENTOS, buscarLocal } from "../data/alimentos";
 import { fotoDe, fotoReceta } from "../data/fotos";
 import { equivalentesDe } from "../data/equivalentes";
 import { EXTRA, aplicarAjustes, extrasDe, gramosAlAgregar, pasoExtra, topeExtra, resumenAjustes, costo, etiquetas, gramosIng, llevaCarneFresca, necesitaRefri, nutricion, type Receta, type TipoReceta } from "../data/recetas";
 import { hoyISO } from "../lib/calc";
 import { coincidenciaDespensa, useBrio, type Ajustes, type TipoComida } from "../lib/store";
+import { CampoGramos } from "./CampoNumero";
 import { tipoPorHora } from "./ComidasDia";
 import { btnPrimario, inputCls } from "./ui";
 
@@ -171,7 +172,9 @@ export default function RecetaDetalle({ r: base, factorInicial = 1, ajustesInici
                 </span>
                 {g > 0 && (
                   <span className="flex shrink-0 items-center gap-1">
-                    <span className={`num w-12 text-right text-muted ${quitado ? "line-through" : ""}`}>{quitado ? Math.round(escalarIngrediente(g, t, factor).g) : Math.round(esc.g)} g</span>
+                    {quitado || vaEnPiezas(t)
+                      ? <span className={`num w-12 text-right text-muted ${quitado ? "line-through" : ""}`}>{Math.round(esc.g)} g</span>
+                      : <CampoGramos g={esc.g} nombre={t} onCambio={(v) => setAjustes({ ...ajustes, [i]: Math.min(3, Math.max(0.01, Math.round((v / (g * factor)) * 10000) / 10000)) })} />}
                     <button onClick={() => mover(i, -1)} disabled={quitado} aria-label={`Menos ${esc.t}`} className="grid h-8 w-8 place-items-center rounded-[9px] border border-line text-base disabled:opacity-30">−</button>
                     <button onClick={() => mover(i, 1)} disabled={m >= 3} aria-label={quitado ? `Volver a poner ${t}` : `Más ${esc.t}`} className="grid h-8 w-8 place-items-center rounded-[9px] border border-line text-base disabled:opacity-30">{quitado ? "↺" : "+"}</button>
                   </span>
@@ -191,12 +194,7 @@ export default function RecetaDetalle({ r: base, factorInicial = 1, ajustesInici
                   <span className="ml-1.5 rounded-full bg-lime/30 px-1.5 py-px text-[11px] font-medium text-ink">extra</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1">
-                  <label className="flex items-center gap-0.5 text-muted">
-                    <input type="number" inputMode="numeric" min={0} value={Math.round(esc.g)} aria-label={`Gramos de ${esc.t}`}
-                      onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v) && v > 0) ponerExtra(id, v); }}
-                      className="num w-12 rounded-[8px] border border-line bg-transparent px-1 py-0.5 text-right" />
-                    <span className="num">g</span>
-                  </label>
+                  <CampoGramos g={esc.g} nombre={esc.t} onCambio={(v) => ponerExtra(id, v)} />
                   <button onClick={() => moverExtra(id, -1)} aria-label={`Menos ${esc.t}`} className="grid h-8 w-8 place-items-center rounded-[9px] border border-line text-base">−</button>
                   <button onClick={() => moverExtra(id, 1)} disabled={(ajustes[EXTRA + id] ?? 0) >= topeExtra(id)} aria-label={`Más ${esc.t}`} className="grid h-8 w-8 place-items-center rounded-[9px] border border-line text-base disabled:opacity-30">+</button>
                 </span>

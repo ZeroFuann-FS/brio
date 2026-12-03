@@ -6,6 +6,7 @@ import { buscarOFF, porCodigoOFF } from "../lib/off";
 import { buscarComunidad, porCodigoComunidad } from "../lib/comunidad";
 import { useSync } from "../lib/sync";
 import CrearAlimento from "./CrearAlimento";
+import CampoNumero from "./CampoNumero";
 import EditorIngredientes, { plural, type Ing } from "./EditorIngredientes";
 import { btnPrimario, btnSecundario, inputCls, chipOn } from "./ui";
 
@@ -153,8 +154,7 @@ export default function BuscarAlimento({ onAgregar, onBuscando }: { onAgregar: (
 
         <div className={`${ings ? "mt-1" : "mt-4"} flex items-center gap-3`}>
           <button onClick={() => setCantidad((c) => Math.max(paso, Math.round((c - paso) * 10) / 10))} className="grid h-12 w-12 place-items-center rounded-[12px] border border-line text-xl" aria-label="Menos">−</button>
-          <input className={`${inputCls} num h-12 flex-1 text-center text-2xl`} inputMode="decimal" value={cantidad}
-            onChange={(e) => { const x = Number(e.target.value.replace(",", ".")); if (Number.isFinite(x)) setCantidad(x); }} />
+          <CampoNumero key={porcion.t} valor={cantidad} onCambio={setCantidad} etiqueta="Cantidad" className={`${inputCls} num h-12 min-w-0 flex-1 text-center text-2xl`} />
           <button onClick={() => setCantidad((c) => Math.round((c + paso) * 10) / 10)} className="grid h-12 w-12 place-items-center rounded-[12px] border border-line text-xl" aria-label="Más">+</button>
         </div>
         <p className="lab mt-1.5 text-center">{porcion === GRAMOS ? "gramos" : `${ings ? plural(cantidad, porcion.t) : porcion.t} · ${Math.round(v.gramos)} g en total`}</p>
