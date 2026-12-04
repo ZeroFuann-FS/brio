@@ -141,6 +141,15 @@ export default function SesionActiva({ onTerminada }: { onTerminada: (s: Sesion 
   };
   const sumarSerie = (ei: number) => editarSesion((s) => ({ ...s, ejercicios: s.ejercicios.map((e, i) => i !== ei ? e : { ...e, series: [...e.series, { ...(e.series[e.series.length - 1] ?? { kg: 0, reps: 10 }), hecha: false }] }) }));
   const quitarSerie = (ei: number) => editarSesion((s) => ({ ...s, ejercicios: s.ejercicios.map((e, i) => i !== ei || e.series.length <= 1 ? e : { ...e, series: e.series.slice(0, -1) }) }));
+  /** Clave estable por ejercicio (aunque cambie de lugar); si se repite en la rutina, cuenta cuál es. */
+  const claveEj = (ei: number) => `${sesion.ejercicios[ei].ej}-${sesion.ejercicios.slice(0, ei).filter((x) => x.ej === sesion.ejercicios[ei].ej).length}`;
+  /** Cambia el orden a media sesión (ej. la máquina está ocupada): intercambia con el de arriba o abajo. */
+  const moverEj = (ei: number, delta: number) => {
+    const j = ei + delta;
+    if (j < 0 || j >= sesion.ejercicios.length) return;
+    editarSesion((s) => { const l = [...s.ejercicios]; [l[ei], l[j]] = [l[j], l[ei]]; return { ...s, ejercicios: l }; });
+    setAbiertos((ab) => new Set([...ab].map((x) => (x === ei ? j : x === j ? ei : x))));
+  };
   const quitarEjercicio = (ei: number) => { editarSesion((s) => ({ ...s, ejercicios: s.ejercicios.filter((_, i) => i !== ei) })); setAbiertos(new Set()); };
   const agregarEj = (l: Ejercicio[]) => { editarSesion((s) => ({ ...s, ejercicios: [...s.ejercicios, ...l.map((e) => serieInicial(sesiones, e.id, e.cardio ? 1 : 3, e.cardio ? "20 min" : "10", e.cardio ? 0 : 90))] })); setAgregar(false); };
   const lugar = useBrio((s) => s.perfil?.entreno?.lugar);
@@ -182,7 +191,7 @@ export default function SesionActiva({ onTerminada }: { onTerminada: (s: Sesion 
           if (completo(e) && !abiertos.has(ei)) {
             const celebrar = recien === ei;
             return (
-            <motion.button layout key={`${e.ej}-${ei}`} onClick={() => alternar(ei)} aria-expanded={false} aria-label={`${info.n}: terminado. Toca para abrir`}
+            <motion.button layout key={claveEj(ei)} onClick={() => alternar(ei)} aria-expanded={false} aria-label={`${info.n}: terminado. Toca para abrir`}
               initial={false} animate={celebrar ? { backgroundColor: ["rgba(198,244,50,.45)", "rgba(198,244,50,0)"] } : undefined} transition={{ duration: 1.4, ease: "easeOut" }}
               className={`flex w-full items-center gap-3 rounded-[16px] border bg-surface/60 px-4 py-2.5 text-left transition hover:opacity-100 ${celebrar ? "border-lime opacity-100" : "border-line opacity-80"}`}>
               <CheckListo celebrar={celebrar} />
@@ -205,7 +214,7 @@ export default function SesionActiva({ onTerminada }: { onTerminada: (s: Sesion 
           const prev = ultimaVez(sesiones, e.ej);
           const subir = tocaSubir(sesiones, e.ej, e.reps, paso);
           return (
-            <Tarjeta key={`${e.ej}-${ei}`} className="!p-4">
+            <Tarjeta key={claveEj(ei)} className="!p-4">
               <div className="flex items-center gap-3">
                 <button onClick={() => setVer(info)} aria-label={`Ver cómo se hace ${info.n}`}><FotoEjercicio id={e.ej} size={52} /></button>
                 <div className="min-w-0 flex-1">
@@ -214,6 +223,12 @@ export default function SesionActiva({ onTerminada }: { onTerminada: (s: Sesion 
                 </div>
                 {completo(e) && <button onClick={() => alternar(ei)} className="lab shrink-0 hover:underline">Minimizar</button>}
                 <button onClick={() => setCambiar(ei)} aria-label={`Cambiar ${info.n} por otro ejercicio`} className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs text-muted hover:text-ink">Cambiar</button>
+                {sesion.ejercicios.length > 1 && (
+                  <div className="flex shrink-0 flex-col">
+                    <button onClick={() => moverEj(ei, -1)} disabled={ei === 0} aria-label={`Subir ${info.n}`} className="grid h-6 w-8 place-items-center text-base text-muted hover:text-ink disabled:opacity-25">↑</button>
+                    <button onClick={() => moverEj(ei, 1)} disabled={ei === sesion.ejercicios.length - 1} aria-label={`Bajar ${info.n}`} className="grid h-6 w-8 place-items-center text-base text-muted hover:text-ink disabled:opacity-25">↓</button>
+                  </div>
+                )}
                 <button onClick={() => quitarEjercicio(ei)} aria-label={`Quitar ${info.n}`} className="text-lg text-muted hover:text-ember">×</button>
               </div>
               {subir && !e.series.some((x) => x.hecha) && (
