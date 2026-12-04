@@ -21,7 +21,8 @@ Deno.serve(async (req) => {
   if (q.length < 2) return Response.json({ productos: [] }, { headers: cors });
   try {
     // Primero productos de México; si hay pocos, búsqueda general
-    let productos = await buscar(`${q} countries_tags:"en:mexico"`);
+    // (OFF renombró countries_tags → countries; si el filtro vuelve a fallar, no tumba la búsqueda)
+    let productos = await buscar(`${q} countries:"en:mexico"`).catch(() => [] as Record<string, unknown>[]);
     if (productos.length < 5) productos = [...productos, ...(await buscar(q))].slice(0, 24);
     const vistos = new Set<string>();
     productos = productos.filter((p) => { const k = String(p.code ?? p.product_name); if (vistos.has(k)) return false; vistos.add(k); return true; });

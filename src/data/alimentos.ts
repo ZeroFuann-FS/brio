@@ -346,6 +346,43 @@ export const ALIMENTOS: Alimento[] = [
   A("paleta-agua", "Paleta de hielo de agua", "Grasas y otros", 70, 0, 18, 0, [{ t: "pieza", g: 80 }], "paletas"),
   A("picafresas", "Picafresas (gomitas enchiladas)", "Grasas y otros", 340, 4, 80, 0.5, [{ t: "pieza", g: 6 }, { t: "bolsita", g: 30 }], "pica fresa picafresa ricolino gomita gomitas dulce enchilado"),
   A("gomitas", "Gomitas", "Grasas y otros", 340, 6, 78, 0.2, [{ t: "puño", g: 30 }, { t: "bolsita", g: 50 }], "gomita dulces panditas ositos"),
+  // Antojos de marca (por 100 g). Valores de su etiqueta en Open Food Facts; los marcados «aprox.» son estimados.
+  // Para el dato exacto de tu empaque, escanea el código de barras.
+  A("principe", "Galletas Príncipe (Marinela)", "Grasas y otros", 479, 5, 70, 20, [{ t: "galleta", g: 10.5 }, { t: "paquete individual", g: 42 }], "principe marinela galleta galletas rellenas chocolate"),
+  A("gansito", "Gansito (Marinela)", "Grasas y otros", 400, 4, 56, 18, [{ t: "pieza", g: 50 }], "gansito marinela pastelito"), // aprox.
+  A("pinguinos", "Pingüinos (Marinela)", "Grasas y otros", 388, 3.8, 60, 15, [{ t: "pieza", g: 40 }, { t: "paquete (2)", g: 80 }], "pinguino pinguinos marinela pastelito"),
+  A("submarinos", "Submarinos (Marinela)", "Grasas y otros", 380, 4, 62, 13, [{ t: "pieza", g: 35 }, { t: "paquete (3)", g: 105 }], "submarino marinela pastelito"), // aprox.
+  A("barritas", "Barritas de fresa o piña (Marinela)", "Grasas y otros", 442, 4.6, 68, 17.6, [{ t: "barrita", g: 33.5 }, { t: "paquete (2)", g: 67 }], "barritas marinela galleta fresa piña"),
+  A("polvorones", "Polvorones (Marinela)", "Grasas y otros", 494, 5.2, 66, 23, [{ t: "paquete", g: 66 }], "polvoron polvorones marinela galletas"),
+  A("canelitas", "Canelitas (Marinela)", "Grasas y otros", 466, 5.9, 72.6, 16.9, [{ t: "galleta", g: 10 }, { t: "paquete", g: 60 }], "canelita canelitas marinela galletas canela"),
+  A("triki-trakes", "Triki Trakes (Marinela)", "Grasas y otros", 504, 4.5, 70, 22.9, [{ t: "paquete", g: 34 }], "triki trakes marinela galletas chispas"),
+  A("emperador", "Galletas Emperador (Gamesa)", "Grasas y otros", 490, 5, 68, 22, [{ t: "galleta", g: 15 }], "emperador gamesa galleta galletas rellenas chocolate vainilla"), // aprox.
+  A("chokis", "Chokis (Gamesa)", "Grasas y otros", 469, 5.5, 63.5, 21, [{ t: "galleta", g: 12.5 }, { t: "paquete", g: 38 }], "chokis gamesa galletas chispas chocolate"),
+  A("mamut", "Mamut (Gamesa)", "Grasas y otros", 447, 3.7, 70.5, 16.7, [{ t: "pieza", g: 22 }, { t: "paquete", g: 44 }], "mamut gamesa galleta malvavisco"),
+  A("saladitas", "Galletas Saladitas (Gamesa)", "Tortillas y cereales", 410, 8.4, 71.6, 10.1, [{ t: "paquetito", g: 25 }], "saladitas gamesa galletas saladas soda"),
+  A("oreo", "Galletas Oreo", "Grasas y otros", 473, 5, 69, 20, [{ t: "galleta", g: 11 }], "oreo galletas rellenas chocolate"),
+  A("mantecadas", "Mantecadas (Bimbo)", "Grasas y otros", 412, 5.3, 52, 21, [{ t: "pieza", g: 52 }, { t: "paquete (2)", g: 104 }], "mantecada mantecadas bimbo panque pan dulce"),
+  A("donitas", "Donitas espolvoreadas (Bimbo)", "Grasas y otros", 411, 5.4, 54, 19, [{ t: "donita", g: 18 }], "donitas bimbo donas azucar"),
+  A("nito", "Nito (Bimbo)", "Grasas y otros", 388, 6, 50, 18, [{ t: "pieza", g: 62 }], "nito bimbo pan dulce chocolate"), // macros aprox.
+  A("sabritas", "Papas Sabritas sal", "Grasas y otros", 538, 5, 53.6, 34.5, [{ t: "bolsita", g: 42 }], "sabritas papas fritas bolsa botana"),
+  A("ruffles", "Ruffles (Sabritas)", "Grasas y otros", 510, 5.6, 50.6, 33.8, [{ t: "bolsita", g: 45 }], "ruffles sabritas papas queso botana"),
+  A("doritos", "Doritos nacho (Sabritas)", "Grasas y otros", 489, 6.6, 58.6, 24.7, [{ t: "bolsita", g: 52 }], "doritos sabritas nachos botana"),
+  A("cheetos", "Cheetos torciditos (Sabritas)", "Grasas y otros", 540, 5.6, 53.6, 33, [{ t: "bolsita", g: 52 }], "cheetos torciditos sabritas botana"),
+  A("takis", "Takis Fuego (Barcel)", "Grasas y otros", 483, 5.9, 52.8, 27.6, [{ t: "bolsita", g: 56 }], "takis fuego barcel botana enchilados"),
+  A("runners", "Runners (Barcel)", "Grasas y otros", 514, 5.8, 51.5, 31.6, [{ t: "bolsita", g: 58 }], "runners barcel botana"),
+  A("churrumais", "Churrumais (Sabritas)", "Grasas y otros", 493, 6.7, 55.3, 26.7, [{ t: "bolsita", g: 60 }], "churrumais sabritas botana limon"),
+  A("rancheritos", "Rancheritos (Sabritas)", "Grasas y otros", 493, 7.7, 58.4, 25.3, [{ t: "bolsita", g: 52 }], "rancheritos sabritas botana"),
+  A("tostitos", "Tostitos salsa verde (Sabritas)", "Grasas y otros", 490, 7.5, 59, 25, [{ t: "bolsita", g: 62 }], "tostitos sabritas totopos botana"),
+  A("conchitas", "Conchitas (botana)", "Grasas y otros", 505, 6.6, 49.5, 31, [{ t: "bolsita", g: 64 }], "conchitas botana harina"),
+  A("maruchan", "Sopa instantánea Maruchan", "Platillos", 453, 9, 60, 20, [{ t: "vaso", g: 64 }], "maruchan sopa vaso instantanea camaron ramen"), // aprox.
+  A("paleta-payaso", "Paleta Payaso (Ricolino)", "Grasas y otros", 367, 4.9, 60.8, 11.6, [{ t: "pieza", g: 45 }], "paleta payaso ricolino malvavisco chocolate dulce"),
+  A("bubulubu", "Bubulubu (Ricolino)", "Grasas y otros", 420, 3.5, 65, 16, [{ t: "pieza", g: 35 }], "bubulubu ricolino chocolate dulce"), // aprox.
+  A("carlos-v", "Chocolate Carlos V", "Grasas y otros", 517, 6, 58, 29, [{ t: "barra", g: 18 }], "carlos v nestle chocolate dulce"),
+  A("kit-kat", "Kit Kat", "Grasas y otros", 518, 6.5, 61, 27, [{ t: "barra (4 dedos)", g: 41.5 }], "kitkat kit kat nestle chocolate dulce"), // aprox.
+  A("snickers", "Snickers", "Grasas y otros", 481, 8.7, 58, 22.7, [{ t: "barra", g: 52.7 }], "snickers chocolate cacahuate dulce"),
+  A("mazapan", "Mazapán (De la Rosa)", "Grasas y otros", 500, 13, 50, 28, [{ t: "pieza", g: 28 }], "mazapan de la rosa cacahuate dulce"), // aprox.
+  A("pulparindo", "Pulparindo (De la Rosa)", "Grasas y otros", 287, 2.4, 66, 0.1, [{ t: "pieza", g: 14 }], "pulparindo de la rosa tamarindo dulce enchilado"),
+  A("duvalin", "Duvalín (Ricolino)", "Grasas y otros", 520, 5, 60, 28, [{ t: "pieza", g: 15 }], "duvalin ricolino dulce avellana vainilla"), // aprox.
   A("hamburguesa", "Hamburguesa sencilla", "Platillos", 260, 13, 25, 12, [{ t: "pieza", g: 200 }]),
 ];
 

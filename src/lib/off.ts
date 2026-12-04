@@ -15,7 +15,8 @@ interface ProductoOFF {
   image_front_small_url?: string;
 }
 
-const marcaDe = (b?: string | string[]) => (Array.isArray(b) ? b[0] : b?.split(",")[0])?.trim() ?? "";
+// OFF ahora manda marcas con prefijo de idioma («xx:Marinela»)
+const marcaDe = (b?: string | string[]) => ((Array.isArray(b) ? b[0] : b?.split(",")[0])?.trim() ?? "").replace(/^[a-z]{2}:/i, "");
 const num = (v: unknown) => (typeof v === "number" ? v : typeof v === "string" ? Number(v) : NaN);
 
 function aAlimento(p: ProductoOFF): Alimento | null {
