@@ -1988,10 +1988,10 @@ export const CREDITOS: Credito[] = [
  {
   "id": "volovan-atun",
   "tipo": "a",
-  "titulo": "Volovanes rellenos.jpg",
-  "autor": "Juan Emilio Prades Bel",
-  "licencia": "CC BY 4.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Volovanes_rellenos.jpg"
+  "titulo": "Volovan en plato.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Volovan_en_plato.jpg"
  },
  {
   "id": "volovan-picadillo",
@@ -2020,18 +2020,18 @@ export const CREDITOS: Credito[] = [
  {
   "id": "volovan-tinga",
   "tipo": "a",
-  "titulo": "Volovanes rellenos.jpg",
-  "autor": "Juan Emilio Prades Bel",
-  "licencia": "CC BY 4.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Volovanes_rellenos.jpg"
+  "titulo": "Volavan.JPG",
+  "autor": "AlejandroLinaresGarcia",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Volavan.JPG"
  },
  {
   "id": "volovan-champinon",
   "tipo": "a",
-  "titulo": "Vol-au-vents aux champignons.jpg",
-  "autor": "Peter Fritz Walter",
-  "licencia": "CC BY-SA 2.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Vol-au-vents_aux_champignons.jpg"
+  "titulo": "Canasta con Volovanes.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Canasta_con_Volovanes.jpg"
  },
  {
   "id": "volovan-dulce",
@@ -2824,6 +2824,302 @@ export const CREDITOS: Credito[] = [
   "autor": "Luca Nebuloni from Milan, Italy",
   "licencia": "CC BY 2.0",
   "pagina": "https://commons.wikimedia.org/wiki/File:Huevos_Rancheros_(11494813583).jpg"
+ },
+ {
+  "id": "barritas",
+  "tipo": "a",
+  "titulo": "Barritas Fresa (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7500810000977"
+ },
+ {
+  "id": "bubulubu",
+  "tipo": "a",
+  "titulo": "Bubulubu (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7622202261084"
+ },
+ {
+  "id": "cheetos",
+  "tipo": "a",
+  "titulo": "Cheetos (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7501011167605"
+ },
+ {
+  "id": "chokis",
+  "tipo": "a",
+  "titulo": "Chokis (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7501000636495"
+ },
+ {
+  "id": "churrumais",
+  "tipo": "a",
+  "titulo": "Churrumais (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7501011145764"
+ },
+ {
+  "id": "conchitas",
+  "tipo": "a",
+  "titulo": "Conchitas piccas (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0604722014002"
+ },
+ {
+  "id": "doritos",
+  "tipo": "a",
+  "titulo": "Doritos Nachos (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7501011131064"
+ },
+ {
+  "id": "emperador",
+  "tipo": "a",
+  "titulo": "Gamesa, emperador, sandwich cookies, pecan (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0686700066685"
+ },
+ {
+  "id": "kit-kat",
+  "tipo": "a",
+  "titulo": "Kit Kat Gold (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7506390202831"
+ },
+ {
+  "id": "mamut",
+  "tipo": "a",
+  "titulo": "Mamut Gamesa (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/4501260355375"
+ },
+ {
+  "id": "mantecadas",
+  "tipo": "a",
+  "titulo": "Bimbo mini mantecadas con nuez (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0074323010619"
+ },
+ {
+  "id": "mazapan",
+  "tipo": "a",
+  "titulo": "Mazapan de la Rosa (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0724869007214"
+ },
+ {
+  "id": "paleta-payaso",
+  "tipo": "a",
+  "titulo": "Paleta payaso (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7622202277245"
+ },
+ {
+  "id": "pulparindo",
+  "tipo": "a",
+  "titulo": "Botanas pulparindo (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0725226006390"
+ },
+ {
+  "id": "rancheritos",
+  "tipo": "a",
+  "titulo": "Rancheritos (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7500478033805"
+ },
+ {
+  "id": "ruffles",
+  "tipo": "a",
+  "titulo": "Ruffles queso (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7500478042791"
+ },
+ {
+  "id": "saladitas",
+  "tipo": "a",
+  "titulo": "Saladitas gamesa pack (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/5506078001376"
+ },
+ {
+  "id": "snickers",
+  "tipo": "a",
+  "titulo": "Snickers (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/5000159461122"
+ },
+ {
+  "id": "submarinos",
+  "tipo": "a",
+  "titulo": "Submarinos chocolate (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/4915692060705"
+ },
+ {
+  "id": "takis",
+  "tipo": "a",
+  "titulo": "Takis fuego (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0757528040246"
+ },
+ {
+  "id": "tostitos",
+  "tipo": "a",
+  "titulo": "Tostitos Salsa Verde (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7501011135512"
+ },
+ {
+  "id": "principe",
+  "tipo": "a",
+  "titulo": "Principe (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7500810011126"
+ },
+ {
+  "id": "pinguinos",
+  "tipo": "a",
+  "titulo": "Pinguinos Chocolate creme-filled cupcakes (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0074323002300"
+ },
+ {
+  "id": "polvorones",
+  "tipo": "a",
+  "titulo": "Polvorones (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7501000393015"
+ },
+ {
+  "id": "donitas",
+  "tipo": "a",
+  "titulo": "Donitas espolvoreadas (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/06718941"
+ },
+ {
+  "id": "gomitas",
+  "tipo": "a",
+  "titulo": "Panditas ácidos (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0575286042018"
+ },
+ {
+  "id": "maruchan",
+  "tipo": "a",
+  "titulo": "maruchan (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/0041789002977"
+ },
+ {
+  "id": "oreo",
+  "tipo": "a",
+  "titulo": "Oreo cookies (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7622210575166"
+ },
+ {
+  "id": "carlos-v",
+  "tipo": "a",
+  "titulo": "Paleta Carlos V (Open Food Facts)",
+  "autor": "Colaboradores de Open Food Facts",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://world.openfoodfacts.org/product/7506390201711"
+ },
+ {
+  "id": "arandanos",
+  "tipo": "a",
+  "titulo": "Blueberries in a little bowl.jpg",
+  "autor": "Daderot",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Blueberries_in_a_little_bowl.jpg"
+ },
+ {
+  "id": "arandanos-secos",
+  "tipo": "a",
+  "titulo": "Dried Cranberries (49164715502).jpg",
+  "autor": "Alabama Extension",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Dried_Cranberries_(49164715502).jpg"
+ },
+ {
+  "id": "huevos-chorizo",
+  "tipo": "a",
+  "titulo": "Lanjarón - Huevos con chorizo.jpg",
+  "autor": "Neil Thompson",
+  "licencia": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lanjar%C3%B3n_-_Huevos_con_chorizo.jpg"
+ },
+ {
+  "id": "huevos-estrellados",
+  "tipo": "a",
+  "titulo": "2022-04-08 19 21 15 Two sunny-side up eggs on a plate in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+  "autor": "Famartin",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:2022-04-08_19_21_15_Two_sunny-side_up_eggs_on_a_plate_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ {
+  "id": "huevos-revueltos",
+  "tipo": "a",
+  "titulo": "Scrambled eggs with basil.jpg",
+  "autor": "OmegaFallon",
+  "licencia": "CC BY 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Scrambled_eggs_with_basil.jpg"
+ },
+ {
+  "id": "huevos-tocino",
+  "tipo": "a",
+  "titulo": "Bacon, Eggs, & Hashbrowns.jpg",
+  "autor": "Ceijaitodd",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Bacon,_Eggs,_%26_Hashbrowns.jpg"
+ },
+ {
+  "id": "longaniza",
+  "tipo": "a",
+  "titulo": "Longaniza en tacos chema.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Longaniza_en_tacos_chema.jpg"
+ },
+ {
+  "id": "jugo-limon",
+  "tipo": "a",
+  "titulo": "Limeade.jpg",
+  "autor": "Michael Fludkov",
+  "licencia": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Limeade.jpg"
  }
 ];
 export const FOTOS_ALIMENTOS = new Set(CREDITOS.filter((c) => c.tipo === "a").map((c) => c.id));
