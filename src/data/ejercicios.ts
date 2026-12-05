@@ -1,6 +1,7 @@
 /**
  * Biblioteca de ejercicios. Imágenes de free-exercise-db (github.com/yuhonas/free-exercise-db, dominio público),
- * en /public/ejercicios/{id}-0.webp y -1.webp (posición inicial y final). Nombres y técnica en español escritos para Brío.
+ * en /public/ejercicios/{id}-0.webp y -1.webp (posición inicial y final). Excepción: press-banca-palanca y
+ * press-inclinado-acostado-palanca usan fotos propias de las máquinas de su gym (5 dic 2026). Nombres y técnica en español escritos para Brío.
  */
 export type Musculo =
   | "pecho" | "hombros" | "biceps" | "triceps" | "antebrazos" | "abdomen" | "dorsales" | "espalda-media"
@@ -190,6 +191,8 @@ export const EJERCICIOS: Ejercicio[] = [
   {id: "vuelo-posterior-maquina", n: "Vuelo posterior en máquina", m: ["hombros"], s: ["espalda-media", "trapecio"], eq: "Máquina", cardio: false, nivel: "Principiante", pasos: ["Siéntate de frente al respaldo del peck deck, con el pecho apoyado y los agarres a la altura de los hombros.", "Abre los brazos hacia atrás en arco con los codos casi rectos, apretando la parte de atrás del hombro.", "Regresa lento sin dejar que el peso toque."]},
   {id: "press-pecho-palanca", n: "Press de pecho en máquina de palanca", m: ["pecho"], s: ["hombros", "triceps"], eq: "Máquina", cardio: false, nivel: "Principiante", pasos: ["Siéntate con la espalda pegada al respaldo, agarres a la altura del pecho.", "Empuja al frente hasta casi estirar los brazos.", "Regresa lento sin soltar la tensión."]},
   {id: "press-inclinado-palanca", n: "Press inclinado en máquina de palanca", m: ["pecho"], s: ["hombros", "triceps"], eq: "Máquina", cardio: false, nivel: "Principiante", pasos: ["Ajusta el asiento para que los agarres queden a la altura del pecho alto.", "Empuja hacia arriba y al frente.", "Regresa controlado."]},
+  {id: "press-banca-palanca", n: "Press de banca en máquina de palanca (acostado)", m: ["pecho"], s: ["hombros", "triceps"], eq: "Máquina", cardio: false, nivel: "Principiante", pasos: ["Acuéstate en el banco plano con los agarres a la altura del pecho medio; si tiene rodillos, mete los pies debajo.", "Empuja los brazos de la palanca hacia arriba hasta casi estirar los codos.", "Baja lento hasta sentir el pecho estirado, sin despegar la espalda del banco."]},
+  {id: "press-inclinado-acostado-palanca", n: "Press inclinado en máquina de palanca (acostado)", m: ["pecho"], s: ["hombros", "triceps"], eq: "Máquina", cardio: false, nivel: "Principiante", pasos: ["Recárgate en el respaldo inclinado con los pies firmes en el piso o en el apoyo; los agarres van a la altura del pecho alto.", "Empuja hacia arriba siguiendo la palanca, sin bloquear los codos.", "Baja controlado hasta que las manos queden cerca de los hombros."]},
   {id: "curl-predicador-mancuerna", n: "Curl predicador con mancuerna", m: ["biceps"], s: [], eq: "Mancuernas", cardio: false, nivel: "Principiante", pasos: ["Apoya el brazo en el cojín del banco predicador.", "Sube la mancuerna contrayendo el bíceps.", "Baja lento hasta casi estirar el brazo."]},
 ];
 
