@@ -1,16 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { configurarRecetas } from "./data/recetas";
 import type { Session } from "@supabase/supabase-js";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import Intro from "./components/Intro";
-import Onboarding from "./components/Onboarding";
 import Hoy from "./components/Hoy";
-import Progreso from "./components/Progreso";
-import Comida from "./components/Comida";
-import Entreno from "./components/Entreno";
 import { IcComida, IcEntreno, IcHoy, IcLuna, IcPerfil, IcProgreso, IcSol } from "./components/Iconos";
 import { useTema } from "./lib/tema";
-import Perfil from "./components/Perfil";
 import Cuenta from "./components/Cuenta";
 import Logo from "./components/Logo";
 import { nubeDisponible, sesionGuardada, supabase } from "./lib/supabase";
@@ -18,11 +12,22 @@ import { iniciarSync, useSync } from "./lib/sync";
 import { aplicarPlan, calcularMetas, hoyISO } from "./lib/calc";
 import { useAvisosLocales } from "./lib/avisosLocales";
 import { guardarSinRed } from "./lib/push";
-import { fotosEjercicio } from "./data/ejercicios";
 import { fotoReceta, fotosIngredientes } from "./data/fotos";
 import Tour, { RECORRIDOS, marcarTutorial, reiniciarTutorial, tutorialVisto, type Recorrido } from "./components/Tour";
 import { diaConBrio, habitosDe, pesoActual, racha, useBrio } from "./lib/store";
 import LlamaRacha, { IconoLlama, RACHA_SUBE } from "./components/LlamaRacha";
+
+// Al abrir solo se descarga Hoy; las demás pantallas se bajan aparte (y se precargan al terminar de abrir)
+const cargarComida = () => import("./components/Comida");
+const cargarEntreno = () => import("./components/Entreno");
+const cargarProgreso = () => import("./components/Progreso");
+const cargarPerfil = () => import("./components/Perfil");
+const Comida = lazy(cargarComida);
+const Entreno = lazy(cargarEntreno);
+const Progreso = lazy(cargarProgreso);
+const Perfil = lazy(cargarPerfil);
+const Intro = lazy(() => import("./components/Intro"));
+const Onboarding = lazy(() => import("./components/Onboarding"));
 
 const KEY = "brio:intro-visto-v3";
 // limpia datos de versiones de prueba anteriores
@@ -107,11 +112,11 @@ export default function App() {
   useEffect(() => {
     const ids = new Set((rutinas ?? []).flatMap((r) => r.dias.flatMap((d) => d.ejercicios.map((e) => e.ej))));
     const recetas = new Set([...(menuGuardado?.dias ?? []).flatMap((d) => d.comidas.map((c) => c.receta)), ...(favoritas ?? [])]);
-    const t = setTimeout(() => guardarSinRed([
+    const t = setTimeout(() => import("./data/ejercicios").then(({ fotosEjercicio }) => guardarSinRed([
       ...[...ids].flatMap(fotosEjercicio),
       ...fotosIngredientes(),
       ...[...recetas].map(fotoReceta).filter((x): x is string => !!x),
-    ]), 4000);
+    ])), 4000);
     return () => clearTimeout(t);
   }, [rutinas, menuGuardado, favoritas]);
 
@@ -171,6 +176,13 @@ export default function App() {
     : !perfil || editando ? "onboarding"
     : "app";
 
+  // Ya abierta la app, baja en segundo plano las demás pestañas para que cambiar sea instantáneo
+  useEffect(() => {
+    if (vista !== "app") return;
+    const t = setTimeout(() => { cargarComida(); cargarEntreno(); cargarProgreso(); cargarPerfil(); }, 1500);
+    return () => clearTimeout(t);
+  }, [vista]);
+
   // Tutorial: la primera vez en cada sección (Hoy tiene el recorrido completo)
   useEffect(() => {
     if (vista !== "app" || tour || tab === "perfil" || tutorialVisto(tab)) return;
@@ -196,7 +208,7 @@ export default function App() {
           </div>
         </motion.button>
       )}
-      {vista === "intro" && <Intro key="intro" onDone={terminarIntro} />}
+      {vista === "intro" && <Suspense key="intro" fallback={null}><Intro onDone={terminarIntro} /></Suspense>}
       {vista === "cargando" && (
         <motion.div key="cargando" className="grid h-full place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <motion.div animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 1.2, repeat: Infinity }}><Logo className="text-5xl" /></motion.div>
@@ -204,8 +216,10 @@ export default function App() {
       )}
       {vista === "cuenta" && <Cuenta key="cuenta" onOmitir={omitir} />}
       {vista === "onboarding" && (
-        <Onboarding key="onb" inicial={perfil} onDone={(p) => { setPerfil(p); setEditando(false); setTab("hoy"); }}
-          onCuenta={nubeDisponible && !session && !perfil ? () => setVerCuenta(true) : undefined} />
+        <Suspense key="onb" fallback={null}>
+          <Onboarding inicial={perfil} onDone={(p) => { setPerfil(p); setEditando(false); setTab("hoy"); }}
+            onCuenta={nubeDisponible && !session && !perfil ? () => setVerCuenta(true) : undefined} />
+        </Suspense>
       )}
       {vista === "app" && perfil && metas && (
         <motion.div key="app" className="min-h-full md:grid md:grid-cols-[232px_1fr]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -240,6 +254,7 @@ export default function App() {
               </div>
               <AnimatePresence mode="wait">
                 <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22 }}>
+                  <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
                   {tab === "hoy" && <Hoy perfil={perfil} metas={metas} onIrComida={() => setTab("comida")} />}
                   {tab === "comida" && <Comida perfil={perfil} metas={metas} />}
                   {tab === "entreno" && <Entreno />}
@@ -248,6 +263,7 @@ export default function App() {
                     <Perfil perfil={perfil} metas={metas} onEditar={() => setEditando(true)} onVerIntro={() => setIntro(true)} onVerTutorial={() => { reiniciarTutorial(); setTab("hoy"); window.scrollTo(0, 0); setTimeout(() => setTour("hoy"), 500); }}
                       email={session?.user.email ?? null} estadoSync={estadoSync} onCrearCuenta={() => setVerCuenta(true)} onBorrado={() => { if (!session) olvidarOmitir(); }} />
                   )}
+                  </Suspense>
                 </motion.div>
               </AnimatePresence>
             </main>

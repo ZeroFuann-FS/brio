@@ -3,7 +3,7 @@
  * 1) Fotos propias de la app (Wikimedia Commons, licencias libres; créditos en data/creditos.ts), en /public/fotos.
  * 2) Si no hay, fotos de ingredientes sueltos de TheMealDB (www.themealdb.com).
  */
-import { FOTOS_ALIMENTOS, FOTOS_RECETAS } from "./creditos";
+import { FOTOS_ALIMENTOS, FOTOS_RECETAS } from "./fotos-ids";
 
 const FOTOS: Record<string, string> = {
   "aceite": "Vegetable Oil",

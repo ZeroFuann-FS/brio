@@ -1,11 +1,13 @@
 """Pone una foto de Wikimedia Commons a un alimento (a) o receta (r) de Brío y actualiza su crédito.
 
 Uso:  python3 herramientas/fotos/foto.py <id> <a|r> "<Archivo en Commons.jpg>" [gravedad]
+      python3 herramientas/fotos/foto.py --ids   (solo regenera src/data/fotos-ids.ts)
       python3 herramientas/fotos/foto.py <id> a --off <código de barras> [gravedad]   (empaque de Open Food Facts)
       gravedad = center (por defecto), north, south, east, west… (de dónde recortar el cuadrado)
                  o «contener»: la foto completa sobre fondo blanco (empaques anchos como barras)
 
-Guarda public/fotos/<tipo>/<id>.webp (320×320) y crea o reemplaza su entrada en src/data/creditos.ts.
+Guarda public/fotos/<tipo>/<id>.webp (320×320), crea o reemplaza su entrada en src/data/creditos.ts
+y regenera src/data/fotos-ids.ts (la lista corta que usa la app al abrir).
 Solo acepta licencias libres (CC0, CC BY, CC BY-SA, dominio público).
 """
 import html, json, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
@@ -13,6 +15,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 CREDITOS = RAIZ / "src/data/creditos.ts"
+IDS = RAIZ / "src/data/fotos-ids.ts"
 UA = {"User-Agent": "BrioFotos/1.0 (github.com/ZeroFuann-FS)"}
 LIBRES = re.compile(r"^(CC0|CC BY(-SA)? [\d.]+|Public domain|No restrictions)", re.I)
 
@@ -41,7 +44,19 @@ def limpiar(texto: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", texto))).strip()
 
 
+def escribir_ids(ts: str) -> None:
+    """Escribe la lista de qué alimentos y recetas tienen foto propia (sin los créditos, que pesan 100 KB)."""
+    pares = re.findall(r'"id": "([^"]+)",\n  "tipo": "(a|r)"', ts)
+    lista = lambda t: json.dumps(sorted({i for i, x in pares if x == t}), ensure_ascii=False)
+    IDS.write_text("/** Generado por herramientas/fotos/foto.py: qué alimentos y recetas tienen foto propia en public/fotos. */\n"
+                   f"export const FOTOS_ALIMENTOS = new Set<string>({lista('a')});\n"
+                   f"export const FOTOS_RECETAS = new Set<string>({lista('r')});\n")
+
+
 def main() -> None:
+    if sys.argv[1:] == ["--ids"]:
+        escribir_ids(CREDITOS.read_text())
+        return
     if len(sys.argv) < 4 or sys.argv[2] not in ("a", "r"):
         raise SystemExit(__doc__)
     ident, tipo, titulo = sys.argv[1:4]
@@ -80,8 +95,10 @@ def main() -> None:
     if patron.search(ts):
         ts = patron.sub(lambda _: " " + bloque, ts, count=1)
     else:
-        ts = ts.replace("\n];\nexport const FOTOS_ALIMENTOS", ",\n " + bloque + "\n];\nexport const FOTOS_ALIMENTOS", 1)
+        fin = ts.rindex("\n];")
+        ts = ts[:fin] + ",\n " + bloque + ts[fin:]
     CREDITOS.write_text(ts)
+    escribir_ids(ts)
     print(f"{ident}: {titulo} · {licencia} · {autor}")
 
 

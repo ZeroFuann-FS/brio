@@ -3130,5 +3130,3 @@ export const CREDITOS: Credito[] = [
   "pagina": "https://commons.wikimedia.org/wiki/File:Arabiki_sausages_scrambled_eggs_Chiang_Mai.jpg"
  }
 ];
-export const FOTOS_ALIMENTOS = new Set(CREDITOS.filter((c) => c.tipo === "a").map((c) => c.id));
-export const FOTOS_RECETAS = new Set(CREDITOS.filter((c) => c.tipo === "r").map((c) => c.id));
