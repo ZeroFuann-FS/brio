@@ -2796,10 +2796,10 @@ export const CREDITOS: Credito[] = [
  {
   "id": "licuado-mamey",
   "tipo": "a",
-  "titulo": "ARS- Pouteria sapota.jpg",
-  "autor": "Desconocido",
-  "licencia": "Public domain",
-  "pagina": "https://commons.wikimedia.org/wiki/File:ARS-_Pouteria_sapota.jpg"
+  "titulo": "Mamey Milkshake, Mérida, Yucatán.jpg",
+  "autor": "edenpictures",
+  "licencia": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mamey_Milkshake,_M%C3%A9rida,_Yucat%C3%A1n.jpg"
  },
  {
   "id": "huevos-jamon",
@@ -3120,6 +3120,14 @@ export const CREDITOS: Credito[] = [
   "autor": "Michael Fludkov",
   "licencia": "CC BY 2.0",
   "pagina": "https://commons.wikimedia.org/wiki/File:Limeade.jpg"
+ },
+ {
+  "id": "huevos-salchicha",
+  "tipo": "a",
+  "titulo": "Arabiki sausages scrambled eggs Chiang Mai.jpg",
+  "autor": "Takeaway",
+  "licencia": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Arabiki_sausages_scrambled_eggs_Chiang_Mai.jpg"
  }
 ];
 export const FOTOS_ALIMENTOS = new Set(CREDITOS.filter((c) => c.tipo === "a").map((c) => c.id));
