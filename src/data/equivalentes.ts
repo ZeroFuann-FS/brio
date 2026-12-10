@@ -52,7 +52,7 @@ export const EQUIV: Record<string, [GrupoEq, number]> = {
   "arroz-blanco": ["cereal-sg", 55], "arroz-rojo": ["cereal-cg", 75], avena: ["cereal-sg", 18], pasta: ["cereal-sg", 45],
   papa: ["cereal-sg", 80], "papa-airfryer": ["cereal-sg", 65], camote: ["cereal-sg", 75], granola: ["cereal-cg", 25],
   cereal: ["cereal-sg", 20], marias: ["cereal-sg", 18], elote: ["cereal-sg", 70], palomitas: ["cereal-sg", 18], amaranto: ["cereal-sg", 18],
-  platano: ["frutas", 60], manzana: ["frutas", 115], naranja: ["frutas", 128], mandarina: ["frutas", 115], toronja: ["frutas", 140],
+  platano: ["frutas", 60], "platano-macho": ["cereal-sg", 55], manzana: ["frutas", 115], naranja: ["frutas", 128], mandarina: ["frutas", 115], toronja: ["frutas", 140],
   papaya: ["frutas", 140], mango: ["frutas", 100], sandia: ["frutas", 200], melon: ["frutas", 175], pina: ["frutas", 120],
   fresas: ["frutas", 190], uvas: ["frutas", 85], guayaba: ["frutas", 90], pera: ["frutas", 105], durazno: ["frutas", 150],
   kiwi: ["frutas", 100], tuna: ["frutas", 145], ciruela: ["frutas", 130], zarzamora: ["frutas", 140], mamey: ["frutas", 50],

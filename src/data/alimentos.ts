@@ -112,6 +112,7 @@ export const ALIMENTOS: Alimento[] = [
 
   // Frutas
   A("platano", "Plátano", "Frutas", 89, 1.1, 22.8, 0.3, [{ t: "pieza", g: 118 }], "banana"),
+  A("platano-macho", "Plátano macho (crudo)", "Frutas", 122, 1.3, 31.9, 0.4, [{ t: "pieza", g: 200 }, { t: "½ pieza", g: 100 }], "platano macho maduro asado plantain"),
   A("manzana", "Manzana", "Frutas", 52, 0.3, 13.8, 0.2, [{ t: "pieza", g: 180 }]),
   A("naranja", "Naranja", "Frutas", 47, 0.9, 11.8, 0.1, [{ t: "pieza", g: 130 }]),
   A("papaya", "Papaya", "Frutas", 43, 0.5, 10.8, 0.3, [{ t: "taza", g: 145 }]),
