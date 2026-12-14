@@ -24,14 +24,44 @@ export const PUNTO: Record<TipoBloque, string> = {
 
 const duracion = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ""}`);
 
+/** Encimes de hasta 5 min no cuentan (igual que en los choques): no parten el día en columnas. */
+const TOLERANCIA = 5;
+const seEnciman = (a: Evento, b: Evento) => Math.min(a.fin, b.fin) - Math.max(a.inicio, b.inicio) > TOLERANCIA;
+
 /** Reparte eventos encimados en columnas. */
 function carriles(ev: Evento[]) {
   const fin: number[] = [];
   return ev.map((e) => {
-    let c = fin.findIndex((f) => f <= e.inicio);
+    let c = fin.findIndex((f) => f <= e.inicio + TOLERANCIA);
     if (c === -1) { c = fin.length; fin.push(e.fin); } else fin[c] = e.fin;
     return { e, c };
-  }).map((x, _, arr) => ({ ...x, n: Math.max(...arr.filter((y) => y.e.inicio < x.e.fin && y.e.fin > x.e.inicio).map((y) => y.c)) + 1 }));
+  }).map((x, _, arr) => ({ ...x, n: Math.max(...arr.filter((y) => y === x || seEnciman(y.e, x.e)).map((y) => y.c)) + 1 }));
+}
+
+const PX = 1.05;      // px por minuto en los bloques largos
+const MIN_ALTO = 30;  // alto mínimo para que se lea un bloque corto
+
+/**
+ * Escala de tiempo a px que se estira solo donde hace falta: cada bloque mide al menos MIN_ALTO,
+ * los largos (gym, trabajo) siguen proporcionales y los huecos vacíos no crecen.
+ */
+function escalaDe(ev: Evento[], ini: number, fin: number) {
+  const cortes = [...new Set([ini, fin, ...ev.flatMap((e) => [e.inicio, e.fin])])].filter((t) => t >= ini && t <= fin).sort((a, b) => a - b);
+  const alto = cortes.slice(1).map((t, i) => (t - cortes[i]) * PX);
+  for (const e of [...ev].sort((a, b) => a.fin - a.inicio - (b.fin - b.inicio))) {
+    const i0 = cortes.indexOf(e.inicio), i1 = cortes.indexOf(e.fin);
+    if (i0 < 0 || i1 <= i0) continue;
+    const h = alto.slice(i0, i1).reduce((s, x) => s + x, 0);
+    if (h < MIN_ALTO) for (let i = i0; i < i1; i++) alto[i] = h > 0 ? (alto[i] * MIN_ALTO) / h : MIN_ALTO / (i1 - i0);
+  }
+  const acum = [0];
+  for (const a of alto) acum.push(acum[acum.length - 1] + a);
+  const y = (t: number) => {
+    if (t <= cortes[0]) return 0;
+    for (let j = 0; j < alto.length; j++) if (t < cortes[j + 1]) return acum[j] + ((t - cortes[j]) / (cortes[j + 1] - cortes[j])) * alto[j];
+    return acum[acum.length - 1];
+  };
+  return { y, total: acum[acum.length - 1] };
 }
 
 export default function AgendaDia({ perfil, onEditar }: { perfil: Perfil; onEditar: () => void }) {
@@ -47,7 +77,6 @@ export default function AgendaDia({ perfil, onEditar }: { perfil: Perfil; onEdit
   const desp = aMin(ag.despertar), dorm = aMin(ag.dormir);
   const ini = Math.max(0, Math.min(desp, ...visibles.map((e) => e.inicio)) - 30);
   const fin = Math.min(1440, Math.max(dorm > desp ? dorm : 1440, ...visibles.map((e) => e.fin)) + 30);
-  const PX = 1.05;
   const ahora = new Date().getHours() * 60 + new Date().getMinutes();
   const lunes = lunesDe(hoy);
   const sueno = horasSueno(ag);
@@ -104,33 +133,54 @@ export default function AgendaDia({ perfil, onEditar }: { perfil: Perfil; onEdit
           })}
         </ol>
       ) : (
-      <div className="relative mt-3" style={{ height: (fin - ini) * PX }}>
-        {Array.from({ length: Math.ceil((fin - ini) / 60) + 1 }, (_, k) => Math.ceil(ini / 60) * 60 + k * 60).filter((m) => m <= fin).map((m) => (
-          <div key={m} className="absolute left-0 right-0 flex items-start gap-2" style={{ top: (m - ini) * PX }}>
-            <span className="num w-12 -translate-y-2 text-right text-[12px] text-muted">{hora12(m).replace(":00", "")}</span>
-            <span className="h-px flex-1 bg-line" />
-          </div>
-        ))}
-        <div className="absolute bottom-0 left-14 right-0 top-0">
-          {carriles(visibles).map(({ e, c, n }) => {
-            const alto = Math.max(22, (e.fin - e.inicio) * PX - 2);
-            return (
-              <div key={e.id} className={`absolute overflow-hidden rounded-[10px] border px-2 py-1 ${COLOR[e.tipo]} ${ch.some((x) => x.a.id === e.id || x.b.id === e.id) ? "ring-2 ring-ember" : ""}`}
-                style={{ top: (e.inicio - ini) * PX + 1, height: alto, left: `${(c / n) * 100}%`, width: `calc(${100 / n}% - 4px)` }}>
-                <p className="truncate text-[13px] font-semibold leading-tight">{e.titulo}</p>
-                {alto > 34 && <p className="truncate text-[11px] opacity-75">{hora12(e.inicio)} – {hora12(e.fin)}{e.detalle ? ` · ${e.detalle}` : ""}</p>}
-              </div>
-            );
-          })}
-          {fecha === hoy && ahora >= ini && ahora <= fin && (
-            <div className="pointer-events-none absolute left-0 right-0 z-10 flex items-center" style={{ top: (ahora - ini) * PX }}>
-              <i className="-ml-1.5 h-3 w-3 rounded-full bg-ember" /><span className="h-0.5 flex-1 bg-ember" />
-            </div>
-          )}
-        </div>
-      </div>
+      <Horario visibles={visibles} ini={ini} fin={fin} choca={(e) => ch.some((x) => x.a.id === e.id || x.b.id === e.id)} ahora={fecha === hoy ? ahora : null} />
       )}
       <p className="mt-3 text-xs text-muted">Despiertas {hora12(desp)} · duermes {hora12(dorm)}. El gym sale de tu rutina y las comidas de tu menú (con el tiempo que toma cocinar).</p>
+    </div>
+  );
+}
+
+function Horario({ visibles, ini, fin, choca, ahora }: { visibles: Evento[]; ini: number; fin: number; choca: (e: Evento) => boolean; ahora: number | null }) {
+  const { y, total } = escalaDe(visibles, ini, fin);
+  const piso: number[] = []; // dónde termina el último bloque de cada columna (para que no se enciman)
+  return (
+    <div className="relative mt-3" style={{ height: total }}>
+      {Array.from({ length: Math.ceil((fin - ini) / 60) + 1 }, (_, k) => Math.ceil(ini / 60) * 60 + k * 60).filter((m) => m <= fin).map((m) => (
+        <div key={m} className="absolute left-0 right-0 flex items-start gap-2" style={{ top: y(m) }}>
+          <span className="num w-12 -translate-y-2 text-right text-[12px] text-muted">{hora12(m).replace(":00", "")}</span>
+          <span className="h-px flex-1 bg-line" />
+        </div>
+      ))}
+      <div className="absolute bottom-0 left-14 right-0 top-0">
+        {carriles(visibles).map(({ e, c, n }) => {
+          const top = Math.max(y(e.inicio), piso[c] ?? 0);
+          const fondo = Math.max(y(e.fin), top + 22);
+          piso[c] = fondo;
+          const alto = fondo - top - 3;
+          const corto = alto < 44;
+          return (
+            <div key={e.id} className={`absolute overflow-hidden rounded-[10px] border px-2 ${corto ? "flex items-center gap-2" : "py-1.5"} ${COLOR[e.tipo]} ${choca(e) ? "ring-2 ring-ember" : ""}`}
+              style={{ top: top + 1, height: alto, left: `${(c / n) * 100}%`, width: `calc(${100 / n}% - 4px)` }}>
+              {corto ? (
+                <>
+                  <p className="min-w-0 flex-1 truncate text-[13px] font-semibold leading-tight">{e.titulo}</p>
+                  {n === 1 && <span className="num shrink-0 text-[11px] opacity-70">{hora12(e.inicio)}</span>}
+                </>
+              ) : (
+                <>
+                  <p className="truncate text-[13px] font-semibold leading-tight">{e.titulo}</p>
+                  <p className="truncate text-[11px] opacity-75">{hora12(e.inicio)} – {hora12(e.fin)}{e.detalle ? ` · ${e.detalle}` : ""}</p>
+                </>
+              )}
+            </div>
+          );
+        })}
+        {ahora != null && ahora >= ini && ahora <= fin && (
+          <div className="pointer-events-none absolute left-0 right-0 z-10 flex items-center" style={{ top: y(ahora) }}>
+            <i className="-ml-1.5 h-3 w-3 rounded-full bg-ember" /><span className="h-0.5 flex-1 bg-ember" />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
