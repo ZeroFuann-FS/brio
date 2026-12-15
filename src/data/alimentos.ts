@@ -142,6 +142,7 @@ export const ALIMENTOS: Alimento[] = [
   A("cebolla", "Cebolla", "Verduras", 40, 1.1, 9.3, 0.1, [{ t: "¼ pieza", g: 30 }]),
   A("serrano", "Chile serrano", "Verduras", 32, 1.7, 6.7, 0.4, [{ t: "pieza", g: 6 }]),
   A("jalapeno", "Chile jalapeño", "Verduras", 29, 0.9, 6.5, 0.4, [{ t: "pieza", g: 14 }]),
+  A("chiles-vinagre", "Chiles en vinagre", "Verduras", 27, 0.9, 4.7, 0.9, [{ t: "pieza", g: 20 }, { t: "cucharada de rajas", g: 15 }], "chiles en escabeche jalapenos en vinagre rajas lata costena"),
   A("lechuga", "Lechuga", "Verduras", 15, 1.4, 2.9, 0.2, [{ t: "taza", g: 47 }]),
   A("pepino", "Pepino", "Verduras", 15, 0.7, 3.6, 0.1, [{ t: "taza", g: 104 }]),
   A("zanahoria", "Zanahoria", "Verduras", 41, 0.9, 9.6, 0.2, [{ t: "pieza", g: 60 }]),
