@@ -43,6 +43,8 @@ export default function ComidasDia({ delay = 0, className = "", tour }: { delay?
   const [toast, setToast] = useToast();
 
   const [hoja, setHoja] = useState(false);
+  /** Comida del registro con los ingredientes abiertos. */
+  const [abierta, setAbierta] = useState<string | null>(null);
   const [modo, setModo] = useState<Modo>("buscar");
   const [tipo, setTipo] = useState<TipoComida>(tipoPorHora());
   const [plato, setPlato] = useState<ItemPlato[]>([]);
@@ -132,8 +134,19 @@ export default function ComidasDia({ delay = 0, className = "", tour }: { delay?
               <motion.li key={c.id} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
                 className="grid grid-cols-[72px_1fr_auto_auto] items-center gap-2 overflow-hidden border-b border-line py-2.5 last:border-b-0">
                 <span className="lab !tracking-[0.08em]">{TIPOS.find((t) => t.id === c.tipo)?.t}</span>
-                <span className="min-w-0"><span className="block truncate">{c.nombre}</span>
-                  {c.ingredientes && <span className="block truncate text-xs text-muted" title={c.ingredientes}>{c.ingredientes.includes(" · ") ? c.ingredientes : c.ingredientes.replace(/^[^:]+: /, "")}</span>}</span>
+                {c.ingredientes ? (
+                  <button type="button" onClick={() => setAbierta(abierta === c.id ? null : c.id)} aria-expanded={abierta === c.id}
+                    className="min-w-0 text-left" aria-label={`${abierta === c.id ? "Ocultar" : "Ver"} ingredientes de ${c.nombre}`}>
+                    <span className={`block ${abierta === c.id ? "" : "truncate"}`}>{c.nombre}</span>
+                    {abierta === c.id ? (
+                      <ul className="mt-1 space-y-0.5 text-xs text-muted">
+                        {(c.ingredientes.includes(" · ") ? c.ingredientes : c.ingredientes.replace(/^[^:]+: /, "")).split(c.ingredientes.includes(" · ") ? " · " : ", ").map((x, i) => <li key={i}>· {x}</li>)}
+                      </ul>
+                    ) : (
+                      <span className="block truncate text-xs text-muted">{c.ingredientes.includes(" · ") ? c.ingredientes : c.ingredientes.replace(/^[^:]+: /, "")} <span className="text-lime-ink">▾</span></span>
+                    )}
+                  </button>
+                ) : <span className="min-w-0"><span className="block truncate">{c.nombre}</span></span>}
                 <span className="num text-[17px]">{c.kcal}</span>
                 <button onClick={() => removeComida(hoy, c.id)} className="px-1.5 text-muted hover:text-ember" aria-label={`Borrar ${c.nombre}`}>✕</button>
               </motion.li>

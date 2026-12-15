@@ -7,6 +7,7 @@ import { EXTRA, aplicarAjustes, extrasDe, gramosAlAgregar, pasoExtra, topeExtra,
 import { hoyISO } from "../lib/calc";
 import { coincidenciaDespensa, useBrio, type Ajustes, type TipoComida } from "../lib/store";
 import { CampoGramos } from "./CampoNumero";
+import { nombreCorto } from "./EditorIngredientes";
 import { tipoPorHora } from "./ComidasDia";
 import { btnPrimario, inputCls } from "./ui";
 
@@ -41,13 +42,23 @@ export function MiniReceta({ r, size = 48 }: { r: Receta; size?: number }) {
   );
 }
 
+/** "Huevo entero 150 g · pan integral de caja 56 g · avena en hojuelas 40 g": lo que llevó de verdad (con ajustes y porción). */
+export function ingredientesTexto(r: Receta, factor = 1): string {
+  const t = r.ing
+    .map((ing) => [POR_ID.get(ing[0]), gramosIng(ing, factor)] as const)
+    .filter(([a, g]) => a && g > 0)
+    .map(([a, g]) => `${nombreCorto(a!)} ${Math.round(g)} g`)
+    .join(" · ");
+  return (t.charAt(0).toUpperCase() + t.slice(1)).slice(0, 300);
+}
+
 /** Registra la receta en el día y descuenta de la despensa lo que coincida. */
 export function useRegistrarReceta() {
   const { addComida, descontar } = useBrio();
   return (r: Receta, factor: number, tipo?: TipoComida, nota?: string) => {
     const n = nutricion(r, factor);
     const t: TipoComida = tipo ?? (r.tipos.includes(tipoPorHora() as TipoReceta) ? tipoPorHora() : (r.tipos[0] === "colacion" ? "snack" : r.tipos[0] as TipoComida));
-    addComida(hoyISO(), { nombre: nota ? `${r.nombre} (${nota.toLowerCase()})`.slice(0, 80) : r.nombre, kcal: n.kcal, proteina: n.proteina, carbos: n.carbos, grasa: n.grasa, tipo: t, eq: equivalentesDe(r.ing.map((ing) => [ing[0], gramosIng(ing, factor)])) });
+    addComida(hoyISO(), { nombre: nota ? `${r.nombre} (con cambios)` : r.nombre, kcal: n.kcal, proteina: n.proteina, carbos: n.carbos, grasa: n.grasa, tipo: t, eq: equivalentesDe(r.ing.map((ing) => [ing[0], gramosIng(ing, factor)])), ...(ingredientesTexto(r, factor) ? { ingredientes: ingredientesTexto(r, factor) } : {}) });
     const despensa = useBrio.getState().despensa;
     let descontados = 0;
     for (const ing of r.ing) {
