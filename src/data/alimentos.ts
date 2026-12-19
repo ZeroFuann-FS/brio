@@ -193,6 +193,14 @@ export const ALIMENTOS: Alimento[] = [
   A("agua-jamaica", "Agua de jamaica con azúcar", "Bebidas", 40, 0, 10, 0, [{ t: "vaso", g: 250 }], "agua fresca"),
   A("chocomilk", "Leche con chocolate en polvo", "Bebidas", 85, 3.2, 12, 3, [{ t: "vaso", g: 250 }], "chocomilk"),
   // Licuados caseros: al registrarlos eliges la leche (marca, entera o light) y ajustas la fruta
+  // Energizantes (por 100 ml). Valores de etiqueta o ficha de tienda; los marcados «aprox.» son estimados.
+  A("monster", "Monster Energy", "Bebidas", 47, 0, 12, 0, [{ t: "lata 473 ml", g: 473 }], "energizante energetica bebida original clasica negra verde lata"),
+  A("monster-mango-loco", "Monster Mango Loco", "Bebidas", 44, 0, 11, 0, [{ t: "lata 473 ml", g: 473 }], "energizante energetica bebida energy juice azul lata"),
+  A("monster-ultra", "Monster Zero Ultra (blanca)", "Bebidas", 4, 0, 1, 0, [{ t: "lata 473 ml", g: 473 }], "energizante energetica bebida energy white sin azucar lata"),
+  A("monster-ultra-paradise", "Monster Ultra Paradise", "Bebidas", 3, 0, 0.7, 0, [{ t: "lata 473 ml", g: 473 }], "energizante energetica bebida energy zero sin azucar lata"),
+  A("red-bull", "Red Bull", "Bebidas", 45, 0, 11, 0, [{ t: "lata chica 250 ml", g: 250 }, { t: "lata mediana 355 ml", g: 355 }, { t: "lata grande 473 ml", g: 473 }], "energizante energetica bebida energy original clasico redbull lata"), // kcal aprox.
+  A("red-bull-sin-azucar", "Red Bull sin azúcar", "Bebidas", 3, 0, 0, 0, [{ t: "lata chica 250 ml", g: 250 }, { t: "lata mediana 355 ml", g: 355 }, { t: "lata grande 473 ml", g: 473 }], "energizante energetica bebida energy sugarfree zero light redbull lata"),
+  A("amper", "Amper Energy", "Bebidas", 30, 0, 7, 0, [{ t: "lata 473 ml", g: 473 }], "energizante energetica bebida original lata"),
   C("licuado-platano", "Licuado de plátano", "Bebidas", "vaso", [["leche-entera", 250], ["platano", 118]], "licuados banana smoothie"),
   C("licuado-fresa", "Licuado de fresa", "Bebidas", "vaso", [["leche-entera", 250], ["fresas", 150], ["azucar", 8]], "licuados fresas smoothie"),
   C("licuado-fresa-platano", "Licuado de fresa con plátano", "Bebidas", "vaso", [["leche-entera", 250], ["fresas", 75], ["platano", 59]], "licuados smoothie"),
