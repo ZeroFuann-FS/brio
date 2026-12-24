@@ -5,7 +5,8 @@
  * - Cada cambio marca su "clave" como pendiente (perfil, dia:2026-11-14, peso:…, medida:…, despensa:id).
  * - Las pendientes se suben en lote (debounce) y se reintentan al volver la conexión.
  * - Al iniciar sesión o volver a la app se baja lo remoto y se mezcla:
- *   lo pendiente local gana; lo demás se toma de la nube.
+ *   lo demás se toma de la nube, y los días y el perfil pendientes se juntan con lo remoto
+ *   (mezclar.ts) para no borrar lo que otro dispositivo o el bot guardó mientras tanto.
  */
 import { create } from "zustand";
 import { supabase } from "./supabase";
@@ -13,11 +14,13 @@ import { useBrio, type Dia, type ItemDespensa, type MenuGuardado, type RegistroM
 import type { Perfil } from "./calc";
 import type { Sesion } from "./entreno";
 import { registrarConsentimiento } from "./consentimiento";
+import { igual, mezclar } from "./mezclar";
 
 type Estado = "sin-cuenta" | "sincronizando" | "ok" | "pendiente" | "error";
 export const useSync = create<{ estado: Estado; ultima: number | null }>(() => ({ estado: "sin-cuenta", ultima: null }));
 
 const K_PEND = "brio:pendientes";
+const K_BASES = "brio:sync-bases";
 const K_USUARIO = "brio:sync-usuario";
 
 const leer = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -28,7 +31,23 @@ const escribir = (k: string, v: string | null) => {
 let pendientes = new Set<string>(JSON.parse(leer(K_PEND) ?? "[]") as string[]);
 const guardarPendientes = () => escribir(K_PEND, JSON.stringify([...pendientes]));
 
+/** Última versión en común con la nube de cada clave pendiente que se mezcla (días y perfil). */
+let bases: Record<string, unknown> = JSON.parse(leer(K_BASES) ?? "{}");
+const guardarBases = () => escribir(K_BASES, JSON.stringify(bases));
+const seMezcla = (k: string) => k === "perfil" || k.startsWith("dia:");
+
 type Snap = Map<string, unknown>;
+
+/** Une una clave pendiente con lo que hay en la nube y deja esa versión remota como nueva base. */
+function juntar(k: string, local: unknown, remoto: unknown): unknown {
+  const r = mezclar(bases[k] ?? undefined, local, remoto);
+  if (k !== "perfil") {
+    const l = local as Dia, n = remoto as Dia, b = bases[k] as Dia | null | undefined;
+    if (l.aguaMl !== b?.aguaMl && n.aguaMl !== b?.aguaMl) (r as Dia).aguaMl = Math.max(l.aguaMl, n.aguaMl);
+  }
+  bases[k] = remoto;
+  return r;
+}
 
 function snapshot(s = useBrio.getState()): Snap {
   const m: Snap = new Map();
@@ -68,6 +87,9 @@ function aplicar(m: Snap) {
   aplicandoRemoto = false;
 }
 
+type FilaDia = { comidas: Dia["comidas"]; agua_ml: number; habitos: Dia["habitos"]; extra: Dia["extra"] | null };
+const aDia = (d: FilaDia): Dia => ({ comidas: d.comidas, aguaMl: d.agua_ml, habitos: d.habitos, extra: d.extra ?? {} });
+
 async function bajar(): Promise<Snap> {
   const [pf, ds, ps, ms, de, mn, en] = await Promise.all([
     supabase.from("perfiles").select("datos"),
@@ -83,7 +105,7 @@ async function bajar(): Promise<Snap> {
   const m: Snap = new Map();
   if (pf.data?.[0]) m.set("perfil", pf.data[0].datos);
   if (mn.data?.[0]) m.set("menu", mn.data[0].datos);
-  for (const d of ds.data ?? []) m.set(`dia:${d.fecha}`, { comidas: d.comidas, aguaMl: d.agua_ml, habitos: d.habitos, extra: d.extra ?? {} });
+  for (const d of ds.data ?? []) m.set(`dia:${d.fecha}`, aDia(d));
   for (const p of ps.data ?? []) m.set(`peso:${p.fecha}`, Number(p.kg));
   for (const r of ms.data ?? []) m.set(`medida:${r.fecha}`, { fecha: r.fecha, ...(r.valores as object) });
   for (const i of de.data ?? []) m.set(`despensa:${i.id}`, { id: i.id, nombre: i.nombre, cantidad: Number(i.cantidad), unidad: i.unidad, ...(i.minimo != null ? { minimo: Number(i.minimo) } : {}) });
@@ -91,8 +113,35 @@ async function bajar(): Promise<Snap> {
   return m;
 }
 
+/** Antes de subir: trae lo que haya en la nube de los días y el perfil pendientes y lo junta con lo local. */
+async function juntarConNube() {
+  const claves = [...pendientes].filter(seMezcla);
+  const fechas = claves.filter((k) => k !== "perfil").map((k) => k.slice(4));
+  if (!claves.length) return;
+  const [pf, ds] = await Promise.all([
+    claves.includes("perfil") ? supabase.from("perfiles").select("datos") : null,
+    fechas.length ? supabase.from("dias").select("fecha, comidas, agua_ml, habitos, extra").in("fecha", fechas) : null,
+  ]);
+  const err = pf?.error ?? ds?.error;
+  if (err) throw err;
+  const remoto: Snap = new Map();
+  if (pf?.data?.[0]) remoto.set("perfil", pf.data[0].datos);
+  for (const d of ds?.data ?? []) remoto.set(`dia:${d.fecha}`, aDia(d));
+  const final = snapshot();
+  let cambio = false;
+  for (const [k, v] of remoto) {
+    const local = final.get(k);
+    if (local === undefined) continue; // borrado aquí
+    const r = juntar(k, local, v);
+    if (!igual(r, local)) { final.set(k, r); cambio = true; }
+  }
+  guardarBases();
+  if (cambio) aplicar(final);
+}
+
 async function subir(uid: string) {
   if (!pendientes.size) return;
+  await juntarConNube();
   const lote = [...pendientes];
   const local = snapshot();
   const ahora = new Date().toISOString();
@@ -136,7 +185,11 @@ async function subir(uid: string) {
   // Si algo cambió mientras se subía, sigue pendiente: si no, la nube se queda con la versión vieja
   // y al volver a la app la vieja pisaría lo local (así se podían perder palomitas y agua).
   const ahoraLocal = snapshot();
-  for (const k of lote) if (JSON.stringify(ahoraLocal.get(k)) === JSON.stringify(local.get(k))) pendientes.delete(k);
+  for (const k of lote) {
+    if (JSON.stringify(ahoraLocal.get(k)) === JSON.stringify(local.get(k))) { pendientes.delete(k); delete bases[k]; }
+    else if (seMezcla(k)) bases[k] = local.get(k) ?? null; // la nube ya tiene lo que se subió
+  }
+  guardarBases();
   guardarPendientes();
 }
 
@@ -177,10 +230,14 @@ async function bajarYMezclar(uid: string) {
     for (const [k, v] of remoto) final.set(k, v);
     for (const [k, v] of local) if (!remoto.has(k)) { final.set(k, v); pendientes.add(k); }
   } else {
-    for (const [k, v] of remoto) final.set(k, pendientes.has(k) ? local.get(k) : v);
+    for (const [k, v] of remoto) {
+      const l = local.get(k);
+      final.set(k, !pendientes.has(k) ? v : l !== undefined && seMezcla(k) ? juntar(k, l, v) : l);
+    }
     for (const [k, v] of local) if (!remoto.has(k) && pendientes.has(k)) final.set(k, v);
     for (const k of pendientes) if (!local.has(k)) final.delete(k); // borrado local pendiente
   }
+  guardarBases();
   guardarPendientes();
   aplicar(final);
   escribir(K_USUARIO, uid);
@@ -198,9 +255,14 @@ export async function iniciarSync(uid: string) {
     if (aplicandoRemoto) return;
     const a = snapshot(prev), b = snapshot(s);
     let cambio = false;
-    for (const [k, v] of b) if (JSON.stringify(a.get(k)) !== JSON.stringify(v)) { pendientes.add(k); cambio = true; }
-    for (const k of a.keys()) if (!b.has(k)) { pendientes.add(k); cambio = true; }
-    if (cambio) { guardarPendientes(); useSync.setState({ estado: "pendiente" }); programar(); }
+    const marcar = (k: string) => {
+      if (seMezcla(k) && !pendientes.has(k)) bases[k] = a.get(k) ?? null;
+      pendientes.add(k);
+      cambio = true;
+    };
+    for (const [k, v] of b) if (JSON.stringify(a.get(k)) !== JSON.stringify(v)) marcar(k);
+    for (const k of a.keys()) if (!b.has(k)) marcar(k);
+    if (cambio) { guardarBases(); guardarPendientes(); useSync.setState({ estado: "pendiente" }); programar(); }
   });
 
   desuscribir = unsub;
@@ -243,6 +305,8 @@ export function detenerSync() {
 
 function limpiarDispositivo() {
   pendientes = new Set();
+  bases = {};
+  guardarBases();
   guardarPendientes();
   escribir(K_USUARIO, null);
   aplicandoRemoto = true;
