@@ -8,3 +8,7 @@ dist
 media/
 
 !.env.example
+
+# archivos que generan las herramientas
+*.tsbuildinfo
+graphify-out/
